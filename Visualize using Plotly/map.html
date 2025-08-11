@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" style="height: 100%;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plotly Map</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body style="height: 100%; margin: 0; padding: 0;">
+
+<div id="map" style="width: 100%; height: 100%;"></div> 
+
+<script>
+    // Data latitude dan longitude kota
+    var data = [{
+        type: 'scattermapbox',
+        lat: [3.597031, -6.966667, -2.53371, -7.250445, -3.316694, -8.650000, 5.88803400, -6.595038, -0.89858300, -2.990934],
+        lon: [98.678513, 110.416664, 140.71813, 112.768845, 114.590111, 115.216667, 95.31652800, 106.816635, 119.85060100, 104.756554],
+        // Penanda kota sesuai data
+        mode: 'markers',
+        marker: {
+            size: 15,
+            color: 'red',
+            opacity: 0.7
+        },
+        // Nama kota pada markers
+        text: ['Medan', 'Jakarta', 'Jayapura', 'Surabaya', 'Banjarmasin', 'Denpasar', 'Sabang', 'Bogor', 'Palu', 'Palembang']
+    }];
+
+    // Map layout
+    var layout = {
+        autosize: true,
+        hovermode: 'closest',
+        mapbox: {
+            // Memusatkan tampilan map di awal
+            center: {
+                lat: -3.548926,
+                lon: 118.0148634
+            },
+            // Zoom tampilan map di awal
+            zoom: 4.2,
+            // Style map gelap
+            style: 'carto-darkmatter'
+        }
+    };
+    var config = {responsive: true};
+    Plotly.newPlot('map', data, layout);
+</script>
+
+</body>
+</html>
